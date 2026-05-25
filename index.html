@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You, Teacher!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body, html {
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        /* 1. ORQA FONDAGI 6 TA RASMLI SLIDESHOW */
+        .background-slideshow {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -2;
+            background: #fff;
+        }
+
+        .bg-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            /* Boshida animatsiya to'xtab turadi */
+            animation: bgSlideFade 27s infinite;
+            animation-play-state: paused; 
+        }
+
+        .bg1 { background-image: url('rasm1.jpg'); animation-delay: 0s; }
+        .bg2 { background-image: url('rasm2.jpg'); animation-delay: 4.5s; }
+        .bg3 { background-image: url('rasm3.jpg'); animation-delay: 9s; }
+        .bg4 { background-image: url('rasm4.jpg'); animation-delay: 13.5s; }
+        .bg5 { background-image: url('rasm5.jpg'); animation-delay: 18s; }   
+        .bg6 { background-image: url('rasm6.jpg'); animation-delay: 22.5s; } 
+
+        /* FONDAGI RASMLAR UCHUN SILLIQ BLUR EFFEKTI */
+        @keyframes bgSlideFade {
+            0% { opacity: 0; transform: scale(1); filter: blur(10px); }
+            1.85% { opacity: 0.6; transform: scale(1.02); filter: blur(0px); } 
+            14.81% { opacity: 0.6; transform: scale(1.05); filter: blur(0px); } 
+            16.66% { opacity: 0.6; transform: scale(1.06); filter: blur(0px); }
+            18.51% { opacity: 0.3; transform: scale(1.1); filter: blur(8px); }   
+            20.37% { opacity: 0; transform: scale(1.15); filter: blur(15px); }  
+            100% { opacity: 0; }
+        }
+
+        /* 2. ASOSIY MATN KARTASI */
+        .card-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(4px);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 750px;
+            width: 90%;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            
+            /* Karta kirishi ishlaydi, lekin neonPulse kutib turadi */
+            animation: cardEntrance 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
+                       neonPulse 4s infinite ease-in-out; 
+            animation-play-state: running, paused; 
+        }
+
+        /* ULTRA NEON KENG RADIUSLI SOYA */
+        @keyframes neonPulse {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(138, 43, 226, 0.4), 
+                            0 0 30px rgba(138, 43, 226, 0.3), 
+                            0 0 60px rgba(138, 43, 226, 0.2), 
+                            0 0 200px rgba(138, 43, 226, 0.15);
+                border-color: rgba(138, 43, 226, 0.6);
+            }
+            50% {
+                box-shadow: 0 0 15px rgba(138, 43, 226, 0.7),  
+                            0 0 45px rgba(138, 43, 226, 0.5), 
+                            0 0 100px rgba(138, 43, 226, 0.3), 
+                            0 0 300px rgba(138, 43, 226, 0.1); 
+                border-color: rgba(138, 43, 226, 1);
+            }
+        }
+
+        /* CARD HEADER (Binafsha rang) */
+        .card-header {
+            background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+            padding: 35px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .card-header h1 {
+            font-size: 2.7rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        /* 3. PINTEREST GALEREYASI (Joylashuvi o'zgarmadi) */
+        .gallery-container {
+            padding: 35px 40px 10px 40px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .gallery-column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .gallery-item {
+            width: 100%;
+            border-radius: 16px;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            border: 2px solid transparent;
+        }
+
+        .height-short { height: 150px; }
+        .height-tall { height: 230px; }
+
+        .gallery-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #7c3aed;
+        }
+
+        /* MATN QISMI */
+        .card-body {
+            padding: 25px 45px;
+            color: #2d3748;
+            line-height: 1.8;
+            font-size: 1.15rem;
+            text-align: justify;
+        }
+
+        .card-body p {
+            margin-bottom: 20px;
+        }
+
+        /* ALOHIDA AJRALIB TURUVCHI BINAFSHA MATNLAR */
+        .highlight {
+            color: #7c3aed;
+            font-weight: bold;
+        }
+
+        /* XAT YAKUNI VA MULTIMEDIA PANELI */
+        .card-footer {
+            background-color: rgba(247, 250, 252, 0.8);
+            padding: 25px 45px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #edf2f7;
+        }
+
+        /* CHAP TARAFI: PLAY BUTTON VA YOZUVLAR */
+        .player-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid #7c3aed;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding-left: 4px; /* Uchburchak markazda turishi uchun */
+        }
+
+        /* Play icon ichidagi uchburchak */
+        .play-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: #7c3aed;
+            transition: all 0.3s ease;
+        }
+
+        .player-info {
+            display: flex;
+            flex-direction: column;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .info-top {
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .info-top span.arrow {
+            color: #7c3aed;
+            font-weight: bold;
+        }
+
+        .info-bottom {
+            font-size: 0.95rem;
+            color: #7c3aed;
+            font-weight: 500;
+        }
+
+        /* O'NG TARAFI: IMZO */
+        .signature-block {
+            text-align: right;
+        }
+
+        .signature {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #7c3aed;
+        }
+
+        .sub-signature {
+            font-size: 0.95rem;
+            color: #718096;
+            margin-top: 4px;
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: translate(-50%, -40%) scale(0.9); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="myMusic" src="music.mp3" loop></audio>
+
+    <div class="background-slideshow">
+        <div class="bg-slide bg1"></div>
+        <div class="bg-slide bg2"></div>
+        <div class="bg-slide bg3"></div>
+        <div class="bg-slide bg4"></div>
+    </div>
+
+    <div class="card-container" id="myCard">
+        <div class="card-header">
+            <h1>Dear Teacher,</h1>
+        </div>
+
+        <div class="gallery-container">
+            <div class="gallery-column">
+                <img src="rasm1.jpg" alt="Memory 1" class="gallery-item height-short">
+                <img src="rasm2.jpg" alt="Memory 2" class="gallery-item height-tall">
+            </div>
+            <div class="gallery-column">
+                <img src="rasm3.jpg" alt="Memory 3" class="gallery-item height-tall">
+                <img src="rasm4.jpg" alt="Memory 4" class="gallery-item height-short">
+            </div>
+        </div>
+
+        <div class="card-body">
+            <p>I just wanted to say a huge thank you for the wonderful grade you gave me, which truly made my day and gave me a massive boost of confidence.</p>
+            
+            <p>Throughout this entire semester, you treated all of us equally, kept our spirits high, and gently corrected our mistakes while highly valuing both our knowledge and our worth. Your lessons were never just about dry paperwork and tests you brought vibrant colors- into our student lives instead of just black and white, and we are incredibly grateful for that.</p>
+            
+            <p>My only wish and request is for you to always remain this beautiful, positive, cheerful, and kind-hearted person. You have truly become one of my favouriteteachers in the world and beyond being a mentor, you are as a dear to me as an elder sister. I wish you family happiness, robust health, and may Allah bless all your future plans and noble intentions.</p>
+        </div>
+
+        <div class="card-footer">
+            <div class="player-wrapper" id="playTrigger" onclick="activateMusicAndEffects()">
+                <button class="play-btn" id="btnIcon">
+                    <svg viewBox="0 0 24 24" id="svgTriangle">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </button>
+                <div class="player-info" id="playerText">
+                    <div class="info-top">Play music and unlock card animations <span class="arrow">&gt;</span></div>
+                    <div class="info-bottom">push this to play</div>
+                </div>
+            </div>
+
+            <div class="signature-block">
+                <div class="signature">Warmest regards,</div>
+                <div class="sub-signature">Ozodchik 😊</div> 
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function activateMusicAndEffects() {
+            var music = document.getElementById('myMusic');
+            
+            // 1. Musiqani 72-soniyadan boshlab chalish
+            music.currentTime = 20;
+            music.play();
+
+            // 2. Orqa fondagi 6 ta rasm animatsiyasini ishga tushirish
+            var slides = document.querySelectorAll('.bg-slide');
+            slides.forEach(function(slide) {
+                slide.style.animationPlayState = 'running';
+            });
+
+            // 3. Karta atrofidagi ultra binafsha neon miltillashini yoqish
+            var card = document.getElementById('myCard');
+            card.style.animationPlayState = 'running, running';
+
+            // 4. Tugma holatini o'zgartirish (Bosilgandan keyingi dizayn)
+            var wrapper = document.getElementById('playTrigger');
+            var btnIcon = document.getElementById('btnIcon');
+            var svgTriangle = document.getElementById('svgTriangle');
+            var playerText = document.getElementById('playerText');
+
+            // Play tugmasini pauza (ikki chiziq) yoki shunchaki yashil rangga o'tkazish
+            btnIcon.style.background = '#7c3aed';
+            btnIcon.style.borderColor = '#7c3aed';
+            svgTriangle.style.fill = '#ffffff'; // Ichidagi uchburchak oq bo'ladi
+            
+            // Matnni o'zgartirish
+            playerText.innerHTML = '<div class="info-top" style="color: #7c3aed; font-weight: bold;"> Play</div><div class="info-bottom" style="color: #718096;">Music & animations active</div>';
+            
+            // Qayta bosilmaydigan qilish
+            wrapper.style.pointerEvents = 'none';
+        }
+    </script>
+
+</body>
+</html>
